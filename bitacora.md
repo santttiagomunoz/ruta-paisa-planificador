@@ -127,3 +127,37 @@ Al insertar las 20 estaciones en orden ascendente de código (`10, 20, 25, ..., 
 - **ABB balanceado:** $O(\log n)$ — en cada comparación se descarta aproximadamente la mitad del subárbol.
 - **ABB degenerado (datos ordenados):** $O(n)$ en el peor caso — buscar un elemento cercano al final (como `La Estrella (90)`) exige recorrer casi todos los $n$ nodos.
 - **En este experimento ($n = 20$):** `buscar(59)` requiere `14` comparaciones y `buscar(90)` requiere `20` comparaciones (frente a `1` y `7` en el árbol original).
+
+## mc-5.5-d2
+
+# Estación 5 — La red como grafo no dirigido
+
+## 1. Por qué el grafo resuelve el problema de las estaciones compartidas
+En el árbol general de la Estación 1, `San Antonio (50)` y `Caribe (30)` tenían que duplicarse bajo cada línea porque un nodo hijo solo podía tener un padre. En un **grafo no dirigido**, cada estación física es un **único vértice** en el `Map` y las líneas son caminos de aristas:
+- **Sin duplicación ni desincronización:** los servicios o metadatos de `San Antonio (50)` o `Caribe (30)` pertenecen a un solo vértice.
+- **Transbordos explícitos:** el **grado** del vértice (`grado(codigo) > 2`) detecta de forma natural los puntos de transferencia (`Caribe`, `Hospital`, `San Antonio`, `Estadio`, `Industriales`).
+- **Métricas reales:** `V = 20` estaciones únicas y `E = 21` conexiones directas (verificando el apretón de manos: $\sum \deg(v) = 2\vert{}E\vert{} = 42$).
+
+## 2. Dibujo del grafo (lista de adyacencia)
+
+```text
+Línea K:  [29 Santo Domingo] -- [27 Andalucía] -- [25 Acevedo]
+                                                        |
+Línea A:  [10] -- [20] -- [30 Caribe]* -- [35] -- [40 Hospital]* -- [45] -- [50 San Antonio]* -- [60] -- [65 Industriales]* -- [70] -- [80] -- [90]
+                             |                         |   \                     |                     /  |
+Línea T:                     |                         +----+--------------------+--------------------+--+
+                             |                              |                    |
+Línea B:                     |                         [52 Cisneros] -- [54 Suramericana] -- [56 Estadio]* -- [58 Floresta] -- [59 San Javier]
+```
+
+## mc-5.6-d2
+
+###  Lista de adyacencia (Map + Set) vs. Matriz de adyacencia ($V = 20, E = 21$)
+
+| **Criterio** | **Lista de adyacencia (Map / Set)** | **Matriz de adyacencia (20×20)** |
+|---------------|--------------------------------------|----------------------------------|
+| **Memoria** | $O(V + E)$ — muy baja para red dispersa (solo 21 aristas bidireccionales). | $O(V^2)$ — $400$ celdas (la gran mayoría en `0`, desperdicio de espacio). |
+| **Consultar vecinos** | $O(\text{grado}(v))$ — recorre solo los vecinos reales de la estación. | $O(V)$ — debe escanear toda la fila de $20$ entradas para listar vecinos. |
+| **Verificar conexión `(a, b)`** | $O(1)$ promedio con `Set.has(b)` (o $O(\text{grado})$ con arreglo). | $O(1)$ directo por indexación `matriz[i][j]`. |
+| **Ajuste a Ruta Paisa** | **Recomendada:** red metro/tranvía es dispersa y crece por estaciones/líneas. | Útil solo si se prioriza consulta matricial densa o algoritmos por índices. |
+```
