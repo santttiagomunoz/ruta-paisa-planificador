@@ -112,4 +112,78 @@ export class Grafo {
 
     return grupos;
   }
+
+  // mc-7.1-d2
+  
+  rutaMasCorta(origen, destino, cerradas = new Set()) {
+    // Caso borde 1: estación inexistente
+    if (!this.adyacencia.has(origen) || !this.adyacencia.has(destino)) {
+      return {
+        ruta: null,
+        paradas: null,
+        estado: "estacion_inexistente",
+      };
+    }
+
+    // Caso borde 1b: origen o destino cerrado
+    if (cerradas.has(origen) || cerradas.has(destino)) {
+      return {
+        ruta: null,
+        paradas: null,
+        estado: "inalcanzable",
+      };
+    }
+
+    // Caso borde 2: origen igual al destino
+    if (origen === destino) {
+      return {
+        ruta: [origen],
+        paradas: 0,
+        estado: "ok",
+      };
+    }
+
+    const visitados = new Set([origen]);
+    const padres = new Map();
+    const cola = [origen];
+    let cabeza = 0; // Evita O(n) de Array.shift()
+
+    while (cabeza < cola.length) {
+      const actual = cola[cabeza++];
+
+      if (actual === destino) {
+        const ruta = [];
+        let cursor = destino;
+        while (cursor !== undefined) {
+          ruta.push(cursor);
+          cursor = padres.get(cursor);
+        }
+        ruta.reverse();
+
+        return {
+          ruta,
+          paradas: ruta.length - 1,
+          estado: "ok",
+        };
+      }
+
+      const vecinosActual = this.adyacencia.get(actual);
+      if (!vecinosActual) continue;
+
+      for (const vecino of vecinosActual) {
+        if (!cerradas.has(vecino) && !visitados.has(vecino)) {
+          visitados.add(vecino);
+          padres.set(vecino, actual);
+          cola.push(vecino);
+        }
+      }
+    }
+
+    // Caso borde 3: destino inalcanzable
+    return {
+      ruta: null,
+      paradas: null,
+      estado: "inalcanzable",
+    };
+  }
 }

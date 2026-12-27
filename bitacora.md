@@ -188,3 +188,25 @@ En esta red, las estaciones terminales o de articulación cuyo cierre deja **2 o
 ## 4. Complejidad
 - **Tiempo:** $O(V + E)$ — cada vértice no cerrado entra como máximo una vez a `visitados` y se inspeccionan sus aristas incidentes.
 - **Espacio:** $O(V)$ — `visitados`, `pila` explícita (en `dfsIterativo`) o el *call stack* (en `dfs` recursivo).
+
+## mc-7.3, 7.4, 7.5-d2
+
+# Estación 7 — Menos paradas con BFS
+
+## 1. Traza BFS desde Niquía (10) hasta San Javier (59) — cola por nivel
+- **Nivel 0:** cola `[10]`
+- **Nivel 1:** cola `[20]` (padres: `20 <- 10`)
+- **Nivel 2:** cola `[30]` (padres: `30 <- 20`)
+- **Nivel 3:** cola `[35, 25]` (padres: `35 <- 30`, `25 <- 30`)
+- **Nivel 4:** cola `[40, 27]` (padres: `40 <- 35`, `27 <- 25`)
+- **Nivel 5:** cola `[45, 50, 56, 65, 29]` (enlaces por Línea A y Línea T, ej. `56 <- 40`)
+- **Nivel 6:** incluye `58` (desde `56`) y al expandir `58` se encola `59` (desde `58`)
+- **Reconstrucción por `padres`:** `10 -> 20 -> 30 -> 35 -> 40 -> 56 -> 58 -> 59` (aprovecha el atajo por la Línea T).
+
+## 2. Comparación BFS vs. DFS (`Niquía -> San Javier`)
+- **BFS** explora por capas/niveles de distancia, por lo que garantiza el **mínimo número de paradas** (aprovechando conexiones transversales como la Línea T).
+- **DFS** profundiza por una rama hasta agotarla (por ejemplo, recorriendo toda la Línea A hasta el final o dando rodeos antes de hallar el destino), devolviendo **un** camino válido, no necesariamente el más corto.
+
+## 3. Efecto del cierre de Estadio (56)
+- **`Santo Domingo (29) -> Poblado (70)`:** sigue siendo posible porque la **Línea A** conecta `30 -> 35 -> 40 -> 45 -> 50 -> 60 -> 65 -> 70` sin depender de `56`.
+- **`Niquía (10) -> San Javier (59)`:** se vuelve **inalcanzable** porque `58 Floresta` y `59 San Javier` solo se conectan al resto de la red a través de `56 Estadio`.
