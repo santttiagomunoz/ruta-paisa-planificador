@@ -43,4 +43,73 @@ export class Grafo {
     }
     return sumaGrados / 2;
   }
+
+  // mc-6.1-d2
+
+  dfs(inicio, cerradas = new Set()) {
+    const visitados = new Set();
+    if (!this.adyacencia.has(inicio) || cerradas.has(inicio)) {
+      return visitados;
+    }
+
+    const explorar = (actual) => {
+      visitados.add(actual);
+      const vecinosActual = this.adyacencia.get(actual);
+      if (!vecinosActual) return;
+
+      for (const vecino of vecinosActual) {
+        if (!cerradas.has(vecino) && !visitados.has(vecino)) {
+          explorar(vecino);
+        }
+      }
+    };
+
+    explorar(inicio);
+    return visitados;
+  }
+
+  dfsIterativo(inicio, cerradas = new Set()) {
+    const visitados = new Set();
+    if (!this.adyacencia.has(inicio) || cerradas.has(inicio)) {
+      return visitados;
+    }
+
+    const pila = [inicio];
+    visitados.add(inicio);
+
+    while (pila.length > 0) {
+      const actual = pila.pop();
+      const vecinosActual = this.adyacencia.get(actual);
+      if (!vecinosActual) continue;
+
+      for (const vecino of vecinosActual) {
+        if (!cerradas.has(vecino) && !visitados.has(vecino)) {
+          visitados.add(vecino);
+          pila.push(vecino);
+        }
+      }
+    }
+
+    return visitados;
+  }
+
+  // mc-6.3-d2
+  componentes(cerradas = new Set()) {
+    const visitadosGlobal = new Set();
+    const grupos = [];
+
+    for (const estacion of this.adyacencia.keys()) {
+      if (cerradas.has(estacion) || visitadosGlobal.has(estacion)) {
+        continue;
+      }
+
+      const alcanzables = this.dfs(estacion, cerradas);
+      for (const nodo of alcanzables) {
+        visitadosGlobal.add(nodo);
+      }
+      grupos.push([...alcanzables]);
+    }
+
+    return grupos;
+  }
 }

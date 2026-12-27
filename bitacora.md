@@ -161,3 +161,30 @@ Línea B:                     |                         [52 Cisneros] -- [54 Sur
 | **Verificar conexión `(a, b)`** | $O(1)$ promedio con `Set.has(b)` (o $O(\text{grado})$ con arreglo). | $O(1)$ directo por indexación `matriz[i][j]`. |
 | **Ajuste a Ruta Paisa** | **Recomendada:** red metro/tranvía es dispersa y crece por estaciones/líneas. | Útil solo si se prioriza consulta matricial densa o algoritmos por índices. |
 ```
+```
+
+## mc-6.2-d2
+
+# Estación 6 — Exploración con DFS, componentes y cierres
+
+## 1. Traza DFS desde Santo Domingo (29) — primeros 6 pasos
+Con la red completa, `dfs(29)` alcanza las **20 estaciones**.
+
+| Paso | Nodo visitado | Acción en `Set` `visitados` | Pila de llamadas (de base a tope) |
+| :---: | :---: | :--- | :--- |
+| 1 | `29` | agrega `29` | `[dfs(29)]` |
+| 2 | `27` | agrega `27` | `[dfs(29), dfs(27)]` |
+| 3 | `25` | agrega `25` | `[dfs(29), dfs(27), dfs(25)]` |
+| 4 | `30` | agrega `30` | `[dfs(29), dfs(27), dfs(25), dfs(30)]` |
+| 5 | `20` | agrega `20` | `[dfs(29), dfs(27), dfs(25), dfs(30), dfs(20)]` |
+| 6 | `10` | agrega `10` | `[dfs(29), dfs(27), dfs(25), dfs(30), dfs(20), dfs(10)]` |
+
+## 2. Cierre de Estadio (56)
+Al cerrar **Estadio (56)**, el subgrafo `{58 Floresta, 59 San Javier}` queda desconectado del componente principal, por lo que **Floresta (58)** y **San Javier (59)** quedan aisladas (requieren buses de apoyo).
+
+## 3. Estaciones críticas y justificación
+En esta red, las estaciones terminales o de articulación cuyo cierre deja **2 o más componentes** (incluyendo nodos aislados o ramas desconectadas) son las que se reportan en `exploracion.js` (por ejemplo, **Estadio (56)** desconecta `{58, 59}`; **La Estrella (90)** o **San Javier (59)** o **Santo Domingo (29)** dejan al menos un nodo aislado del resto de los 19 vértices, según la definición de componentes sobre `V \ {cerrada}`).
+
+## 4. Complejidad
+- **Tiempo:** $O(V + E)$ — cada vértice no cerrado entra como máximo una vez a `visitados` y se inspeccionan sus aristas incidentes.
+- **Espacio:** $O(V)$ — `visitados`, `pila` explícita (en `dfsIterativo`) o el *call stack* (en `dfs` recursivo).
