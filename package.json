@@ -1,0 +1,9 @@
+{
+  "name": "ruta-paisa-planificador",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Estación base: jerarquía de red Ruta Paisa modelada como árbol general y recorridos recursivos",
+  "scripts": {
+    "start": "node src/index.js"
+  }
+}
