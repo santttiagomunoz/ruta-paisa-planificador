@@ -13,12 +13,12 @@ export const LINEAS_RED = {
 export function construirGrafoRed(lineas = LINEAS_RED) {
   const grafo = new Grafo();
 
-  for (const estaciones of Object.values(lineas)) {
+  for (const [nombreLinea, estaciones] of Object.entries(lineas)) {
     for (const codigo of estaciones) {
       grafo.agregarEstacion(codigo);
     }
     for (let i = 0; i < estaciones.length - 1; i++) {
-      grafo.conectar(estaciones[i], estaciones[i + 1]);
+      grafo.conectar(estaciones[i], estaciones[i + 1], nombreLinea);
     }
   }
 

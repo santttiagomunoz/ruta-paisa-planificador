@@ -43,3 +43,34 @@ node src/degeneracion.js      # Experimento de inserción ascendente
 - Consulta por rango (rango(desde, hasta)): estaciones en orden dentro del intervalo con poda de ramas.
 
 - Recorridos (inorden, preorden, postorden): tablero ordenado, exportación/reconstrucción y conteo/liberación
+
+## mc-8.7-d2
+
+# ruta-paisa-planificador (v0.2)
+
+Planificador de viajes de la red **Ruta Paisa** en Node.js que integra:
+- **Árbol general (`NodoArbol`)** para la jerarquía de líneas, estaciones y servicios.
+- **Árbol binario de búsqueda (`ArbolBusqueda`)** como índice consultable por código de torniquete.
+- **Grafo no dirigido etiquetado (`Grafo`)** con DFS recursivo/iterativo, componentes conectados, estaciones críticas y BFS con reconstrucción de ruta más corta y transbordos.
+
+## Uso del planificador v0.2
+```bash
+# Viaje estándar (ej. Niquía -> San Javier)
+node src/planificador.js 10 59
+
+# Viaje con estación cerrada (ej. Santo Domingo -> Poblado sin Estadio)
+node src/planificador.js 29 70 --cerradas 56
+
+# Múltiples estaciones cerradas
+node src/planificador.js 10 59 --cerradas 56,40
+
+# Otros scripst de la semana
+
+npm start                     # Estación 1: árbol general
+node src/indiceEstaciones.js  # Estación 2: ABB y comparaciones
+node src/recorridosIndice.js  # Estación 3: inorden, preorden, postorden y métricas
+node src/indice.js            # Estación 4 (v0.1): mínimo, máximo, rango y listado
+node src/degeneracion.js      # Estación 4: árbol degenerado
+node src/red.js               # Estación 5: grafo y transbordos
+node src/exploracion.js       # Estación 6: DFS, componentes y estaciones críticas
+node src/rutasBfs.js          # Estación 7: BFS, cierres y casos borde

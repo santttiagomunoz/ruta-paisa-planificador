@@ -210,3 +210,17 @@ En esta red, las estaciones terminales o de articulación cuyo cierre deja **2 o
 ## 3. Efecto del cierre de Estadio (56)
 - **`Santo Domingo (29) -> Poblado (70)`:** sigue siendo posible porque la **Línea A** conecta `30 -> 35 -> 40 -> 45 -> 50 -> 60 -> 65 -> 70` sin depender de `56`.
 - **`Niquía (10) -> San Javier (59)`:** se vuelve **inalcanzable** porque `58 Floresta` y `59 San Javier` solo se conectan al resto de la red a través de `56 Estadio`.
+
+## mc-8.6-d2
+
+# Estación 8 — Ruta Paisa v0.2: Tabla consolidada de estructuras
+
+| Estructura | Uso en Ruta Paisa | Operación principal | Complejidad temporal | Complejidad espacial |
+| :--- | :--- | :--- | :---: | :---: |
+| **Árbol general** (`NodoArbol`) | Modela la jerarquía de la red (`Red -> Líneas -> Estaciones -> Servicios`). | Recorrido recursivo (`imprimirArbol`, `contarNodos`, `altura`). | $O(n)$ | $O(h)$ (pila de recursión) |
+| **Árbol binario de búsqueda** (`ArbolBusqueda`) | Índice de estaciones por código de torniquete para validar y obtener nombres. | `buscar(codigo)` / `insertar` / `minimo` / `maximo` / `rango`. | $O(\log n)$ promedio / $O(n)$ degenerado | $O(n)$ |
+| **Grafo no dirigido** (`Grafo`) | Representa las 20 estaciones, 21 conexiones, líneas etiquetadas y transbordos. | `dfs`, `componentes`, `rutaMasCorta` (BFS). | $O(V + E)$ | $O(V + E)$ |
+| **Cola (FIFO)** (`cola` en BFS) | Garantiza explorar la red nivel por nivel para hallar menos paradas. | Encolar y desencolar por índice (`cabeza++`). | $O(1)$ por operación | $O(V)$ |
+| **Pila (LIFO)** (`pila` en `dfsIterativo` / *call stack*) | Permite explorar en profundidad hasta agotar cada rama antes de retroceder. | Apilar y desapilar (`push` / `pop`). | $O(1)$ por operación | $O(V)$ |
+| **`Set`** (`visitados`, `cerradas`, vecinos) | Evita ciclos/repetidos en recorridos y filtra estaciones cerradas sin duplicar vecinos. | `has` / `add` / `delete`. | $O(1)$ promedio | $O(V)$ |
+| **`Map`** (`adyacencia`, `padres`, `lineasArista`) | Mapea cada estación a sus vecinos, reconstruye caminos en BFS y etiqueta líneas por tramo. | `get` / `set` / `has`. | $O(1)$ promedio | $O(V + E)$ |

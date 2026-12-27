@@ -2,7 +2,13 @@
 
 export class Grafo {
   constructor() {
-    this.adyacencia = new Map();
+    this.adyacencia = new Map(); 
+    this.lineasArista = new Map(); // clave "a-b" -> Set de líneas (ej. "A", "B", "K", "T")
+  }
+
+  // mc-8.4-d2
+  _claveArista(a, b) {
+    return a < b ? `${a}-${b}` : `${b}-${a}`;
   }
 
   //mc-5.2-d2
@@ -20,6 +26,12 @@ export class Grafo {
     const vecinosB = this.agregarEstacion(b);
     vecinosA.add(b);
     vecinosB.add(a);
+  }
+
+  obtenerLineasEntre(a, b) {
+    const clave = this._claveArista(a, b);
+    const conjunto = this.lineasArista.get(clave);
+    return conjunto ? [...conjunto] : [];
   }
 
   vecinos(codigo) {
@@ -114,7 +126,7 @@ export class Grafo {
   }
 
   // mc-7.1-d2
-  
+
   rutaMasCorta(origen, destino, cerradas = new Set()) {
     // Caso borde 1: estación inexistente
     if (!this.adyacencia.has(origen) || !this.adyacencia.has(destino)) {
