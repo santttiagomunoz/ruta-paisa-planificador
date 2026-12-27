@@ -56,3 +56,42 @@ Nivel 0 (raíz)
 
 #### nota de conteo
 hay 22 apariciones de estaciones (12 + 6 + 4) y 5 nodos de servicio en esta construcción (2 en San Antonio de Línea A + 1 en Poblado + 2 en San Antonio de Línea B). Si solo deseas 3 nodos de servicio en total (uno por instancia física), omite los servicios en la copia de San Antonio de Línea B.
+
+## mc-2.1-d1
+
+# Estación 2 — Índice de estaciones (Árbol Binario de Búsqueda)
+
+## 1. Política ante códigos repetidos
+Si se intenta insertar un `codigo` ya existente en el árbol:
+- **Decisión:** **actualizar** `estacion` (y `codigo`) en el nodo existente, sin crear un nodo duplicado, y registrar el evento como actualización.
+- **Motivo:** en un índice por código de torniquete, el código identifica unívocamente la estación; duplicar claves rompería la invariante de unicidad del índice.
+
+## 2. Dibujo del ABB (inserción en el orden indicado)
+
+```text
+Nivel 0:              [50 San Antonio]
+                     /                \
+Nivel 1:       [30 Caribe]          [70 Poblado]
+               /         \          /         \
+Nivel 2:   [20 Bello] [40 Hosp.] [60 Expo.] [80 Itagüí]
+           /      \     /     \    /     \         \
+Nivel 3:[10 Niq.] [25] [35]  [45] [52]  [65]    [90 La Est.]
+                    \               \
+Nivel 4:            [27]            [56 Estadio]
+                      \             /        \
+Nivel 5:            [29]     [54 Suram.]  [58 Floresta]
+                                                \
+Nivel 6:                                      [59 San Javier]
+
+(Abreviaturas: 25 = Acevedo, 27 = Andalucía, 29 = Santo Domingo, 35 = Universidad, 45 = Parque Berrío, 52 = Cisneros, 54 = Suramericana, 56 = Estadio, 58 = Floresta, 59 = San Javier, 65 = Industriales, 90 = La Estrella).
+```
+
+## mc-2.3-d1
+
+| **Código** | **Estación** | **Resultado** | **Comparaciones** | **Profundidad en dibujo** | **Relación (comparaciones vs. profundidad)** |
+|------------|--------------|---------------|-------------------|---------------------------|----------------------------------------------|
+| `50` | San Antonio | Encontrado | `1` | `0` | `profundidad + 1` (raíz) |
+| `59` | San Javier | Encontrado | `7` | `6` | `profundidad + 1` (hoja más profunda) |
+| `10` | Niquía | Encontrado | `4` | `3` | `profundidad + 1` |
+| `40` | Hospital | Encontrado | `3` | `2` | `profundidad + 1` |
+| `33` | (no existe) | `null` | `4` | — | Se detiene en `35` (sin hijo izquierdo) |
