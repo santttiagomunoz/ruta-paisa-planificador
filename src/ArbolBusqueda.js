@@ -93,7 +93,7 @@ export class ArbolBusqueda {
   }
 
   // mc-3.6-d1
-  
+
   altura(nodo = this.raiz) {
     if (nodo === null) return -1; // árbol vacío: -1; hoja: 0 (coincide con profundidad máxima 6)
     const izq = this.altura(nodo.izquierdo);
@@ -105,5 +105,47 @@ export class ArbolBusqueda {
     if (nodo === null) return 0;
     if (nodo.izquierdo === null && nodo.derecho === null) return 1;
     return this.contarHojas(nodo.izquierdo) + this.contarHojas(nodo.derecho);
+  }
+
+  // mc-4.1-d1
+
+  minimo(nodo = this.raiz) {
+    if (nodo === null) return null;
+    let actual = nodo;
+    while (actual.izquierdo !== null) {
+      actual = actual.izquierdo;
+    }
+    return { codigo: actual.codigo, estacion: actual.estacion };
+  }
+
+  maximo(nodo = this.raiz) {
+    if (nodo === null) return null;
+    let actual = nodo;
+    while (actual.derecho !== null) {
+      actual = actual.derecho;
+    }
+    return { codigo: actual.codigo, estacion: actual.estacion };
+  }
+
+  // mc-4.2-d1
+
+  rango(desde, hasta, nodo = this.raiz, acumulador = []) {
+    if (nodo === null) return acumulador;
+
+    // Poda izquierda: solo bajar si puede haber claves >= desde
+    if (nodo.codigo > desde) {
+      this.rango(desde, hasta, nodo.izquierdo, acumulador);
+    }
+
+    if (nodo.codigo >= desde && nodo.codigo <= hasta) {
+      acumulador.push({ codigo: nodo.codigo, estacion: nodo.estacion });
+    }
+
+    // Poda derecha: solo bajar si puede haber claves <= hasta
+    if (nodo.codigo < hasta) {
+      this.rango(desde, hasta, nodo.derecho, acumulador);
+    }
+
+    return acumulador;
   }
 }

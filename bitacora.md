@@ -114,3 +114,16 @@ Nivel 6:                                      [59 San Javier]
 - **Altura real del ABB (en aristas):** `6` (camino `50 -> 70 -> 60 -> 52 -> 56 -> 58 -> 59`).
 - **Altura mínima teórica (árbol binario balanceado, en aristas):** `Math.floor(Math.log2(20))` = `4` (niveles 0 a 4, capacidad máxima `2^5 - 1 = 31` nodos).
 - **Hojas contadas con `contarHojas()`:** `7` (`10`, `29`, `35`, `45`, `59`, `65`, `90`).
+
+
+## mc-4.5-d1
+
+# Estación 4 — Ruta Paisa v0.1: análisis de árbol degenerado
+
+## 1. ¿Por qué el árbol se degeneró en una lista?
+Al insertar las 20 estaciones en orden ascendente de código (`10, 20, 25, ..., 90`), cada nueva clave es **mayor** que todas las anteriores. En un ABB, el hijo izquierdo queda siempre `null` y cada nodo se encadena únicamente como hijo **derecho** del anterior. El árbol colapsa a una estructura lineal de **20 niveles** (altura `19` en aristas).
+
+## 2. Complejidad de búsqueda
+- **ABB balanceado:** $O(\log n)$ — en cada comparación se descarta aproximadamente la mitad del subárbol.
+- **ABB degenerado (datos ordenados):** $O(n)$ en el peor caso — buscar un elemento cercano al final (como `La Estrella (90)`) exige recorrer casi todos los $n$ nodos.
+- **En este experimento ($n = 20$):** `buscar(59)` requiere `14` comparaciones y `buscar(90)` requiere `20` comparaciones (frente a `1` y `7` en el árbol original).
