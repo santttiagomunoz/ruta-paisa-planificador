@@ -68,4 +68,42 @@ export class ArbolBusqueda {
 
     return null;
   }
+
+  // mc-3.1-d1
+
+  inorden(callback, nodo = this.raiz) {
+    if (nodo === null) return;
+    this.inorden(callback, nodo.izquierdo);
+    callback(nodo);
+    this.inorden(callback, nodo.derecho);
+  }
+
+  preorden(callback, nodo = this.raiz) {
+    if (nodo === null) return;
+    callback(nodo);
+    this.preorden(callback, nodo.izquierdo);
+    this.preorden(callback, nodo.derecho);
+  }
+
+  postorden(callback, nodo = this.raiz) {
+    if (nodo === null) return;
+    this.postorden(callback, nodo.izquierdo);
+    this.postorden(callback, nodo.derecho);
+    callback(nodo);
+  }
+
+  // mc-3.6-d1
+  
+  altura(nodo = this.raiz) {
+    if (nodo === null) return -1; // árbol vacío: -1; hoja: 0 (coincide con profundidad máxima 6)
+    const izq = this.altura(nodo.izquierdo);
+    const der = this.altura(nodo.derecho);
+    return 1 + Math.max(izq, der);
+  }
+
+  contarHojas(nodo = this.raiz) {
+    if (nodo === null) return 0;
+    if (nodo.izquierdo === null && nodo.derecho === null) return 1;
+    return this.contarHojas(nodo.izquierdo) + this.contarHojas(nodo.derecho);
+  }
 }

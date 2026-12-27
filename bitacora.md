@@ -95,3 +95,22 @@ Nivel 6:                                      [59 San Javier]
 | `10` | Niquía | Encontrado | `4` | `3` | `profundidad + 1` |
 | `40` | Hospital | Encontrado | `3` | `2` | `profundidad + 1` |
 | `33` | (no existe) | `null` | `4` | — | Se detiene en `35` (sin hijo izquierdo) |
+
+## mc-3.2-d1
+
+# Estación 3 — Recorridos del índice (inorden, preorden, postorden)
+
+## 1. Predicciones sobre el dibujo de la Estación 2
+- **Inorden (izq -> raíz -> der):** `[10, 20, 25, 27, 29, 30, 35, 40, 45, 50, 52, 54, 56, 58, 59, 60, 65, 70, 80, 90]` (orden ascendente por código).
+- **Preorden (raíz -> izq -> der):** `[50, 30, 20, 10, 25, 27, 29, 40, 35, 45, 70, 60, 52, 56, 54, 58, 59, 65, 80, 90]` (coincide con el orden de inserción original; al reinsertarlo reconstruye la misma forma).
+- **Postorden (izq -> der -> raíz):** `[10, 29, 27, 25, 20, 35, 45, 40, 30, 54, 59, 58, 56, 52, 65, 60, 90, 80, 70, 50]`.
+
+## 2. Usos en Ruta Paisa
+- **Inorden:** tableros informativos ordenados por código de estación (10 a 90).
+- **Preorden:** exportar/serializar el índice para reconstruirlo con la misma forma en otro servidor.
+- **Postorden:** contar nodos y liberar memoria de forma segura (se procesan/destruyen hijos antes que el padre; no quedan referencias colgantes).
+
+## 3. Altura y hojas vs. mínimo teórico (n = 20)
+- **Altura real del ABB (en aristas):** `6` (camino `50 -> 70 -> 60 -> 52 -> 56 -> 58 -> 59`).
+- **Altura mínima teórica (árbol binario balanceado, en aristas):** `Math.floor(Math.log2(20))` = `4` (niveles 0 a 4, capacidad máxima `2^5 - 1 = 31` nodos).
+- **Hojas contadas con `contarHojas()`:** `7` (`10`, `29`, `35`, `45`, `59`, `65`, `90`).
