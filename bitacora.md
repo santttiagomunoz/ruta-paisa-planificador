@@ -252,3 +252,24 @@ En esta red, las estaciones terminales o de articulación cuyo cierre deja **2 o
 - **Oportunidad de mejora:** ensayar la traza de triple repetición en voz alta para no dudar en el conteo de cobros extra.
 - **Dinámica de trío:** 3 rondas (20 min resolución + 5 min retroalimentación), rotando roles para que los 3 integrantes sean candidatos.
 
+
+## mc-10.1, 10.2, 10.5, 10.6-d3
+
+# Estación 10 — Simulacro de entrevista II: hora pico y estaciones más usadas
+
+## 1. Señales del enunciado (en voz alta)
+- **"5 minutos consecutivos con más validaciones":** ventana deslizante (*sliding window*) de tamaño fijo `k = 5` en una sola pasada ($O(n)$ tiempo, $O(1)$ espacio). Resultado esperado: inicia a las **6:14** con **1.630** validaciones (`320 + 350 + 360 + 310 + 270`).
+- **"Tres estaciones más usadas":** conteo de frecuencias con `Map` + selección de Top-3.
+
+## 2. Complejidad y alternativa sin ordenar todo
+- **`estacionesMasUsadas` (`Map` + `.sort()`):** $O(n + m \log m)$ en tiempo ($n$ validaciones, $m$ estaciones únicas) y $O(m)$ en espacio.
+- **Alternativa sin ordenar todo:**
+  - **Selección parcial / *min-heap* de tamaño $k$:** con *min-heap* de tamaño $k$ el costo es $O(n + m \log k)$; con selección parcial de $k$ rondas es $O(n + k \cdot m)$. Conviene cuando $k \ll m$ (por ejemplo, $k = 3$ en una red grande) o cuando llegan datos en *streaming* sin querer reordenar todo el catálogo.
+
+## 3. Registro del simulacro (trío, pistas y rúbrica)
+- **Dinámica:** 3 rondas rotando entrevistador, candidato y observador (20 min resolución + 5 min retroalimentación).
+- **Pistas progresivas usadas (> 3 min de bloqueo):** `0` pistas (o registrar `1`/`2` según la ronda real).
+- **Evaluación recibida / autoevaluación:**
+  - Comprensión: 4 | Diseño: 4 | Corrección: 4 | Complejidad: 4 | Comunicación: 4.
+  - **Fortaleza:** identificar de inmediato la ventana deslizante y justificar cuándo evitar `.sort()`.
+  - **Oportunidad de mejora:** explicitar el criterio de desempate cuando dos estaciones empatan en frecuencia.
