@@ -224,3 +224,31 @@ En esta red, las estaciones terminales o de articulación cuyo cierre deja **2 o
 | **Pila (LIFO)** (`pila` en `dfsIterativo` / *call stack*) | Permite explorar en profundidad hasta agotar cada rama antes de retroceder. | Apilar y desapilar (`push` / `pop`). | $O(1)$ por operación | $O(V)$ |
 | **`Set`** (`visitados`, `cerradas`, vecinos) | Evita ciclos/repetidos en recorridos y filtra estaciones cerradas sin duplicar vecinos. | `has` / `add` / `delete`. | $O(1)$ promedio | $O(V)$ |
 | **`Map`** (`adyacencia`, `padres`, `lineasArista`) | Mapea cada estación a sus vecinos, reconstruye caminos en BFS y etiqueta líneas por tramo. | `get` / `set` / `has`. | $O(1)$ promedio | $O(V + E)$ |
+
+## mc-9.1, 9.2, 9.3, 9.5, 9.6-d3
+
+# Estación 9 — Simulacro de entrevista I: validaciones duplicadas
+
+## 1. Protocolo en voz alta (resumen)
+- **Reformulación:** detectar cobros duplicados cuando una misma tarjeta valida en la misma estación y en el mismo minuto (`HH:MM`).
+- **Restricciones / casos borde:** volumen diario de validaciones, arreglo vacío `[]`, sin duplicados, triple validación (debe reportar 2 cobros extra si se cobra 3 veces), misma tarjeta en distinta estación o distinto minuto (ej. `T-205` en estación `30` a `07:02` y `07:09` **no** es duplicado).
+- **Fuerza bruta vs. optimización:** pasar de $O(n^2)$ (comparar pares) a $O(n)$ en tiempo y $O(n)$ en espacio usando un `Set` con la clave compuesta `tarjeta|estacion|hora`.
+- **Recorrido con ejemplo:** detecta 2 duplicados (`T-101|50|07:02` y `T-330|56|07:05`) y un monto a corregir de `$6.000`.
+
+## 2. Evaluación recibida como candidato (rúbrica del observador)
+| Criterio | Puntaje (1-4) | Observación |
+| :--- | :---: | :--- |
+| Comprensión | 4 | Reformuló el problema, aclaró restricciones y cubrió casos borde. |
+| Diseño | 4 | Justificó la clave compuesta `tarjeta|estacion|hora` y el `Set`. |
+| Corrección | 4 | `validacionesDuplicadas` y `montoACorregir` pasan el ejemplo y el caso `07:02`/`07:09`. |
+| Complejidad | 4 | Contrastó $O(n^2)$ vs. $O(n)$ en tiempo con espacio $O(n)$. |
+| Comunicación | 3 | Recorrido claro; cuidar el ritmo en los últimos minutos de la ronda. |
+
+- **Fortaleza:** claridad para conectar el caso borde temporal (`07:02` vs. `07:09`) con la estructura de la clave.
+- **Oportunidad de mejora:** mencionar explícitamente colisiones de formato si algún campo contuviera `|` (normalización/validación de entrada).
+
+## 3. Autoevaluación
+- **Fortaleza:** implementé ambas funciones de forma pura y comprobé el monto de `$6.000`.
+- **Oportunidad de mejora:** ensayar la traza de triple repetición en voz alta para no dudar en el conteo de cobros extra.
+- **Dinámica de trío:** 3 rondas (20 min resolución + 5 min retroalimentación), rotando roles para que los 3 integrantes sean candidatos.
+
