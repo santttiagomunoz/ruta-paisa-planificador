@@ -1,4 +1,4 @@
-import { Grafo } from "./Grafo.js";
+import { Grafo } from "../estructuras/Grafo.js";
 import { construirIndiceEstaciones } from "./indiceEstaciones.js";
 
 // mc-5.3, 5.4-d2

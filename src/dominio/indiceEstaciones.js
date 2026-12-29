@@ -1,4 +1,4 @@
-import { ArbolBusqueda } from "./ArbolBusqueda.js";
+import { ArbolBusqueda } from "../estructuras/ArbolBusqueda.js";
 
 export const ESTACIONES_ORDEN = [
   [50, "San Antonio"],

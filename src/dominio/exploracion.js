@@ -1,5 +1,5 @@
 import { construirGrafoRed } from "./red.js";
-import { construirIndiceEstaciones } from "./indiceEstaciones.js";
+import { construirIndiceEstaciones } from "../indiceEstaciones.js";
 
 const grafo = construirGrafoRed();
 const indice = construirIndiceEstaciones();

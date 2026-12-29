@@ -1,4 +1,4 @@
-import { GrafoDirigido } from "./GrafoDirigido.js";
+import { GrafoDirigido } from "../estructuras/GrafoDirigido.js";
 
 // mc-11.4, 11.5, 11.6-d3
 

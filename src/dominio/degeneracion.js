@@ -1,5 +1,5 @@
 import { ArbolBusqueda } from "./ArbolBusqueda.js";
-import { ESTACIONES_ORDEN } from "./indiceEstaciones.js";
+import { ESTACIONES_ORDEN } from "../indiceEstaciones.js";
 
 // mc-4.4-d1
 

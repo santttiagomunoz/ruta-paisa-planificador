@@ -1,4 +1,4 @@
-import { construirIndiceEstaciones } from "./indiceEstaciones.js";
+import { construirIndiceEstaciones } from "../indiceEstaciones.js";
 
 // mc-4.3-d1
 

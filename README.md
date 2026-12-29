@@ -74,3 +74,29 @@ node src/degeneracion.js      # Estación 4: árbol degenerado
 node src/red.js               # Estación 5: grafo y transbordos
 node src/exploracion.js       # Estación 6: DFS, componentes y estaciones críticas
 node src/rutasBfs.js          # Estación 7: BFS, cierres y casos borde
+
+## mc-12.4-d3
+# ruta-paisa-planificador (v1.0)
+
+Planificador integral de la red **Ruta Paisa** en Node.js: jerarquía de red, índice por código de torniquete, grafo no dirigido etiquetado, análisis de cierres, rutas BFS con transbordos, validación de mantenimiento sin ciclos y soluciones de simulacros técnicos.
+
+## Ejecución
+```bash
+node src/dominio/planificador.js 10 59
+node src/dominio/planificador.js 29 70 --cerradas 56
+node src/dominio/planificador.js --listado
+node src/dominio/planificador.js --rango 10,30
+node src/dominio/planificador.js --criticas
+node src/dominio/planificador.js --mantenimiento
+node pruebas/todo.js
+
+| **Problema** | **Estructura / algoritmo elegido** | **Alternativa descartada** | **Complejidad** | **Justificación** |
+|---------------|------------------------------------|----------------------------|-----------------|-------------------|
+| Jerarquía de red y servicios | Árbol general (`NodoArbol`) + recursión | Objeto plano sin recursión / lista plana | $O(n)$ | Modela relaciones padre-hijo de profundidad variable con recorridos claros. |
+| Índice por código de torniquete | Árbol binario de búsqueda (`ArbolBusqueda`) | Arreglo lineal sin índice | $O(\log n)$ prom. / $O(n)$ deg. | Búsqueda por clave más rápida que $O(n)$; se documenta degradación si entra ordenado. |
+| Red con transbordos y cierres | Grafo no dirigido (`Map` + `Set`) + DFS/BFS | Árbol general (duplica estaciones) / matriz $V^2$ | $O(V + E)$ | Elimina duplicación de estaciones compartidas y ahorra memoria en red dispersa. |
+| Ruta con menos paradas | BFS con cola, `Set` y `Map` de padres | DFS | $O(V + E)$ | Garantiza el mínimo número de aristas en grafos sin pesos. |
+| Detección de duplicados en cobros | `Set` con clave compuesta `tarjeta\|estacion\|hora` | Bucle anidado de pares | $O(n)$ | Reduce comparaciones cuadráticas a tiempo lineal en una pasada. |
+| Hora pico (ventana de $k$ min) | Ventana deslizante (*sliding window*) | Suma desde cero en cada ventana | $O(n)$ | Evita recalcular $k$ elementos por cada minuto desplazado. |
+| Plan de obras sin ciclos | Grafo dirigido + DFS 3 estados + orden topológico | Orden manual / lista no dirigida | $O(V + E)$ | Detecta ciclos exactos (`T3 -> T4 -> T5 -> T3`) y produce secuencia válida. |
+```

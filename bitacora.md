@@ -294,3 +294,36 @@ Dependencias:
 
 (Ciclo detectado: T3 -> T4 -> T5 -> T3.)
 
+---
+```
+
+## mc-12.5, 12.6, 12.7 
+### Guion de sustentación (5 min), rúbrica, cierre de bitácora y lanzamiento `v1.0`
+
+# Cierre — Ruta Paisa v1.0
+
+## 1. Guion de sustentación (5 minutos)
+- **0:00–1:00 (Problema del cliente):** validar estaciones, calcular rutas con menos paradas, detectar transbordos, simular cierres y verificar mantenimiento sin ciclos.
+- **1:00–2:30 (Demostración en vivo):** `node src/dominio/planificador.js 10 59` y `node src/dominio/planificador.js 29 70 --cerradas 56` (más `node pruebas/todo.js`).
+- **2:30–4:00 (Decisión técnica justificada):** grafo no dirigido con lista de adyacencia (`Map` + `Set`) + BFS en $O(V + E)$ frente a matriz $O(V^2)$ o árbol con duplicados.
+- **4:00–5:00 (Mejora futura):** balanceo automático del ABB (AVL/Rojo-Negro) o Dijkstra ponderado por tiempo de viaje/transbordo.
+
+## 2. Evaluación de sustentación (rúbrica)
+- Comprensión del problema: 4/4 | Diseño y estructuras: 4/4 | Corrección y pruebas: 4/4 | Complejidad y trade-offs: 4/4 | Comunicación: 4/4.
+
+## 3. Resumen de los 12 MiniRetos
+1. Estación base: árbol general y recorridos recursivos.
+2. Índice de estaciones: ABB y análisis de comparaciones.
+3. Recorridos del índice: inorden, preorden, postorden, reconstrucción y altura.
+4. Ruta Paisa v0.1: mínimo, máximo, rango con poda y degeneración.
+5. Red como grafo: lista de adyacencia y transbordos.
+6. DFS y cierres: recursivo/iterativo, componentes y estaciones críticas.
+7. Menos paradas: BFS con reconstrucción y casos borde.
+8. Ruta Paisa v0.2: CLI con validación, transbordos y cierres.
+9. Simulacro I: `Set` con clave compuesta y rúbrica.
+10. Simulacro II: ventana deslizante y frecuencias Top-K.
+11. Mantenimiento sin ciclos: grafo dirigido, ciclos y orden topológico.
+12. Ruta Paisa v1.0: reorganización, `pruebas/todo.js`, decisiones técnicas y sustentación.
+
+## 4. Reflexión final
+La estrategia más útil de toda la ruta fue **contrastar la invariante de la estructura con el problema real** (por ejemplo, notar que el árbol duplicaba estaciones compartidas y que el ABB se degrada con entradas ordenadas) antes de optimizar con `Set`, `Map`, ventana deslizante o BFS.

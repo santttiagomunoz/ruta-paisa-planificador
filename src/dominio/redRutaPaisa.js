@@ -1,4 +1,4 @@
-import { NodoArbol } from "./NodoArbol.js";
+import { NodoArbol } from "../estructuras/NodoArbol.js";
 
 // mc-1.3-d1
 const DATOS_RED = [
