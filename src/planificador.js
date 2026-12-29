@@ -1,6 +1,13 @@
 import { construirIndiceEstaciones } from "./indiceEstaciones.js";
 import { construirGrafoRed } from "./red.js";
 
+// mc-11.7-d3
+import { ejecutarDiagnosticoMantenimiento } from "./mantenimiento.js";
+if (process.argv.includes("--mantenimiento")) {
+  ejecutarDiagnosticoMantenimiento();
+  process.exit(0);
+}
+
 // mc-8.1-d2g
 
 function parsearArgumentos(argv = process.argv.slice(2)) {

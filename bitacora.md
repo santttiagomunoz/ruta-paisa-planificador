@@ -273,3 +273,24 @@ En esta red, las estaciones terminales o de articulación cuyo cierre deja **2 o
   - Comprensión: 4 | Diseño: 4 | Corrección: 4 | Complejidad: 4 | Comunicación: 4.
   - **Fortaleza:** identificar de inmediato la ventana deslizante y justificar cuándo evitar `.sort()`.
   - **Oportunidad de mejora:** explicitar el criterio de desempate cuando dos estaciones empatan en frecuencia.
+
+
+## mc-11.1-d3
+
+# Estación 11 — Plan de mantenimiento sin ciclos
+
+## 1. Grafo dirigido del plan original (requisito -> tarea dependiente)
+Dependencias:
+- `T1` -> `T2`
+- `T5` -> `T3`
+- `T2` -> `T4`, `T3` -> `T4`
+- `T4` -> `T5`, `T4` -> `T6`
+
+```text
+[T1: Cerrar tramo] ──► [T2: Cambiar rieles] ──► [T4: Probar señalización] ──► [T6: Reabrir tramo]
+                                                       ▲           │
+                                                       │           ▼
+                                            [T3: Act. software] ◄── [T5: Instalar sensores]
+
+(Ciclo detectado: T3 -> T4 -> T5 -> T3.)
+
